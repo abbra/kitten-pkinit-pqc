@@ -1,6 +1,6 @@
 {
   "magic": "E!vIA5L86J2I",
-  "timestamp": "2026-11-29T05:38:26.207244+00:00",
+  "timestamp": "2026-12-01T14:17:09.320934+00:00",
   "repo": "abbra/kitten-pkinit-pqc",
   "labels": [
     {
@@ -49,7 +49,24 @@
       "color": "ffffff"
     }
   ],
-  "issues": [],
+  "issues": [
+    {
+      "number": 11,
+      "id": "I_kwDOSReoms8AAAABjt5L4Q",
+      "title": "change bits of security to security levels in table 6",
+      "url": "https://github.com/abbra/kitten-pkinit-pqc/issues/11",
+      "state": "OPEN",
+      "author": "abbra",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "From call of adoption discussion: https://mailarchive.ietf.org/arch/msg/kitten/sLr24yJfL63F1ZdTiz2tEsz3D6I/\n\n>  A change suggestion: change bits of security to security levels: 1, 3 and 5 in table 6.",
+      "createdAt": "2026-11-30T08:16:09Z",
+      "updatedAt": "2026-11-30T08:16:09Z",
+      "closedAt": null,
+      "comments": []
+    }
+  ],
   "pulls": [
     {
       "number": 1,
