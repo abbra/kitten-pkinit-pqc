@@ -174,8 +174,8 @@ to other KEM algorithms MUST define their mapping to this interface.
 
 # Algorithm Identifier Encoding {#sec-alg-id-encoding}
 
-The `parameters` field MUST be absent from all algorithm identifiers used
-in this specification.  The source of this requirement differs by
+The `parameters` field MUST be absent from every `AlgorithmIdentifier`
+used in this specification.  The source of this requirement differs by
 algorithm family:
 
 (a)  ML-KEM and ML-DSA identifiers ({{RFC9935}}, {{RFC9881}}): the
@@ -191,7 +191,6 @@ algorithm family:
      Applies to:
 
      *  `KDCKEMInfo.kdfAlgorithm`
-     *  `AuthPack.supportedKDFs` entries
 
 # New ASN.1 Types {#sec-asn1-types}
 
@@ -262,7 +261,8 @@ KDCKEMInfo ::= SEQUENCE {
         -- Algorithm-specific sizes: see {{sec-mlkem-sizes}} for ML-KEM.
     kdfAlgorithm    [2] AlgorithmIdentifier,
         -- HKDF variant selected from supportedKDFs (fixes RFC 8636
-        -- unauthenticated selection flaw).
+        -- unauthenticated selection flaw), but it uses AlgorithmIdentifier
+        -- instead of RFC 8636 KDFAlgorithmId.
     nonce           [3] INTEGER (0..4294967295) OPTIONAL,
         -- When present, MUST equal pkAuthenticator.nonce from the
         -- client's AS-REQ. Implementations SHOULD include this field.
@@ -300,9 +300,9 @@ AuthPack ::= SEQUENCE {
         -- clientPublicValue contains a KEM algorithm OID (see
         -- {{sec-asn1-types}}). Future hybrid DH+KEM specifications MAY define
         -- use of this field alongside KEM OIDs.
-    supportedKDFs       [4] SEQUENCE OF AlgorithmIdentifier OPTIONAL,
-        -- KDFAlgorithmId is AlgorithmIdentifier; no separate type is
-        -- defined.
+    supportedKDFs       [4] SEQUENCE OF KDFAlgorithmId OPTIONAL,
+        -- KDFAlgorithmId is imported from the
+        -- KerberosV5-PK-INIT-Agility-SPEC module (RFC 8636 Appendix A).
         -- KEM path: HKDF algorithm OIDs ({{sec-kdf-oids}}). Only
         --   HKDF-SHA-512 is defined for the KEM path; this field
         --   SHOULD contain id-alg-hkdf-with-sha512. If absent when a
